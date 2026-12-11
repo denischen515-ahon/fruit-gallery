@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>客製禮盒組裝｜宏錦水果行</title>
+  <meta name="description" content="三步驟自由組裝宏錦水果禮盒：挑選木紋或燙金盒型、拖曳或點選 15 款鮮果入盒、撰寫專屬節慶賀卡，即時試算總價。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/gift-box.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">客製禮盒</span>
+        </nav>
+        <h1 id="page-title" class="page-banner__title">客製水果禮盒組裝台</h1>
+        <p class="page-banner__desc">
+          依序完成「選盒型 → 挑水果 → 寫賀卡」，桌機可體驗拖曳水果入盒（盒外釋放自動彈簧回位），手機與鍵盤亦可直接點選放入。
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="步驟式禮盒組裝">
+      <div class="container">
+        <!-- 步驟進度條 -->
+        <ol class="stepper-bar" aria-label="禮盒組裝步驟">
+          <li id="js-step-pill-1" class="step-pill is-active">
+            <span class="step-pill__num">1</span>
+            <span>挑選禮盒規格</span>
+          </li>
+          <li id="js-step-pill-2" class="step-pill">
+            <span class="step-pill__num">2</span>
+            <span>自由放入鮮果</span>
+          </li>
+          <li id="js-step-pill-3" class="step-pill">
+            <span class="step-pill__num">3</span>
+            <span>填寫賀卡與加入購物車</span>
+          </li>
+        </ol>
+
+        <!-- 步驟 1：選擇盒型 -->
+        <div id="js-step-panel-1">
+          <div class="section-header">
+            <h2 class="section-title">第一步：選擇禮盒外盒與容量</h2>
+            <p class="section-subtitle">每格可放入 1 份鮮果單位（按單品建議單份計價），外盒均附高質感手提袋與緩衝襯墊。</p>
+          </div>
+          <div id="js-box-choices" class="box-choice-grid" role="group" aria-label="禮盒盒型選擇"></div>
+          <div class="hero__actions" style="margin-top: 1.5rem;">
+            <button type="button" id="js-to-step-2" class="btn btn-primary">下一步：挑選鮮果入盒 →</button>
+          </div>
+        </div>
+
+        <!-- 步驟 2：拖曳或點選水果入盒 -->
+        <div id="js-step-panel-2" hidden>
+          <div class="gift-workspace">
+            <div>
+              <div class="section-header" style="margin-bottom: 1rem;">
+                <h2 class="section-title" style="font-size: 1.4rem;">鮮果挑選區（拖曳或點擊「+ 放入」）</h2>
+                <p class="section-subtitle">拖曳水果卡至右側禮盒區放開；若於盒外放開，水果卡將自動彈簧回位。</p>
+              </div>
+              <div id="js-drag-pool" class="drag-pool"></div>
+            </div>
+
+            <aside id="js-box-dropzone" class="gift-dropzone" aria-label="您的專屬禮盒槽位區">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                <h3 id="js-box-title" style="margin: 0; color: var(--color-primary);">御選燙金 9 入禮盒</h3>
+                <button type="button" id="js-clear-slots" class="btn btn-sm btn-ghost">清空槽位</button>
+              </div>
+              <p id="js-slot-status" aria-live="polite" style="margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--color-text-muted);">
+                已放入 0 / 9 格
+              </p>
+
+              <div id="js-slots-grid" class="gift-slots-grid"></div>
+
+              <div class="detail-price-row" style="margin-bottom: 1rem;">
+                <span>目前禮盒總價：</span>
+                <span id="js-box-total" class="detail-price-row__value" style="font-size: 1.45rem;">NT$180</span>
+              </div>
+
+              <div id="js-step2-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+              <div class="hero__actions" style="margin-bottom: 0; margin-top: 0.5rem;">
+                <button type="button" id="js-back-step-1" class="btn btn-ghost">← 改選盒型</button>
+                <button type="button" id="js-to-step-3" class="btn btn-primary">下一步：寫賀卡 →</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 步驟 3：撰寫賀卡與確認加入購物車 -->
+        <div id="js-step-panel-3" hidden>
+          <div class="gift-workspace">
+            <div class="detail-info">
+              <h2 class="section-title" style="font-size: 1.5rem;">第三步：撰寫專屬送禮賀詞</h2>
+              <div class="form-field">
+                <label for="js-card-sender" class="form-label">送禮人署名（選填，最多 20 字）</label>
+                <input type="text" id="js-card-sender" class="form-control" maxlength="30" placeholder="例如：宏錦好友 林先生 敬贈" />
+              </div>
+
+              <div class="form-field">
+                <label for="js-card-message" class="form-label">賀卡祝福內容（選填，上限 80 字）</label>
+                <textarea id="js-card-message" class="form-control" rows="4" placeholder="例如：祝您中秋佳節愉快、闔家平安健康！"></textarea>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--color-text-muted);">
+                  <span id="js-card-feedback" class="form-feedback" role="alert"></span>
+                  <span id="js-card-count">0 / 80 字</span>
+                </div>
+              </div>
+
+              <div class="hero__actions" style="margin-bottom: 0;">
+                <button type="button" id="js-back-step-2" class="btn btn-ghost">← 返回調整水果</button>
+                <button type="button" id="js-add-giftbox-cart" class="btn btn-primary">🛒 整盒加入購物車</button>
+              </div>
+            </div>
+
+            <aside class="cart-summary-card" aria-label="客製禮盒明細預覽">
+              <h3 style="margin: 0; color: var(--color-primary);">禮盒組裝確認單</h3>
+              <div id="js-summary-box-name" class="badge">盒型</div>
+              <ul id="js-summary-fruits" style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem;"></ul>
+              <div class="summary-line summary-line--total">
+                <span>禮盒總計金額</span>
+                <span id="js-summary-total">NT$0</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

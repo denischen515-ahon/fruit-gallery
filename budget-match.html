@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>預算配對選果｜宏錦水果行</title>
+  <meta name="description" content="輸入您的採買預算與人數用途，宏錦水果行即時為您計算最划算的鮮果搭配方案，一鍵整組加入購物車。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/budget-match.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <!-- Canvas 慶祝粒子層 -->
+  <canvas id="js-confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">預算配對</span>
+        </nav>
+        <h1 id="page-title" class="page-banner__title">智能預算配對選果</h1>
+        <p class="page-banner__desc">
+          輸入預算金額（NT$200 至 NT$50,000），系統將依用途偏好自動計算總價不超過預算的最佳鮮果搭配組合。
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="預算配對試算工具">
+      <div class="container">
+        <form id="js-budget-form" class="budget-panel" novalidate>
+          <div class="budget-form-grid">
+            <div class="form-field">
+              <label for="js-budget-input" class="form-label">採買預算金額（NT$）</label>
+              <input
+                type="number"
+                id="js-budget-input"
+                class="form-control"
+                value="1200"
+                min="200"
+                max="50000"
+                step="10"
+                inputmode="numeric"
+                aria-describedby="js-budget-feedback"
+              />
+              <div class="budget-presets" aria-label="快速套用常用預算">
+                <button type="button" class="btn btn-sm btn-ghost js-preset-budget" data-val="600">NT$600</button>
+                <button type="button" class="btn btn-sm btn-ghost js-preset-budget" data-val="1200">NT$1,200（免運）</button>
+                <button type="button" class="btn btn-sm btn-ghost js-preset-budget" data-val="2000">NT$2,000</button>
+                <button type="button" class="btn btn-sm btn-ghost js-preset-budget" data-val="3500">NT$3,500</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="js-people-select" class="form-label">預計享用人數</label>
+              <select id="js-people-select" class="form-control">
+                <option value="small">1–2 人小家庭（重精緻多樣）</option>
+                <option value="family" selected>3–5 人家庭（均衡澎湃）</option>
+                <option value="party">6 人以上聚會／企業共享</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="js-purpose-select" class="form-label">選果偏好方向</label>
+              <select id="js-purpose-select" class="form-control">
+                <option value="balanced" selected>經典人氣均衡搭配</option>
+                <option value="sweet">高甜度蜜香優先</option>
+                <option value="gift">體面禮盒與節慶送禮</option>
+                <option value="daily">高 CP 值日常多件</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="js-budget-feedback" class="form-feedback" role="alert" aria-live="polite" style="margin-top: 0.85rem;"></div>
+
+          <div class="hero__actions" style="margin-top: 1rem; margin-bottom: 0;">
+            <button type="submit" class="btn btn-primary">✨ 開始預算配對</button>
+            <button type="button" id="js-budget-reset" class="btn btn-ghost">重設試算</button>
+          </div>
+        </form>
+
+        <!-- 配對結果區 -->
+        <div id="js-match-status" class="results-bar" aria-live="polite"></div>
+        <div id="js-combo-grid" class="combo-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

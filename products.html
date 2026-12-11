@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鮮果選購｜宏錦水果行</title>
+  <meta name="description" content="瀏覽宏錦水果行全館 15 款當季鮮果、精品禮盒與進口嚴選水果，支援產地搜尋、分類篩選與甜度價格即時排序。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/products.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">鮮果選購</span>
+        </nav>
+        <h1 id="page-title" class="page-banner__title">全館 15 款嚴選鮮果</h1>
+        <p class="page-banner__desc">
+          依分類挑選、輸入果名或產地關鍵字搜尋，並可即時切換價格與甜度排序，體驗流暢的卡片滑動換位效果。
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="商品篩選與清單">
+      <div class="container">
+        <!-- 篩選與排序工具列 -->
+        <div class="filter-toolbar">
+          <div class="filter-toolbar__top">
+            <div id="js-category-pills" class="filter-pills" role="group" aria-label="水果分類篩選">
+              <button type="button" class="filter-pill" data-category="全部" aria-pressed="true">全部鮮果</button>
+              <button type="button" class="filter-pill" data-category="當季鮮果" aria-pressed="false">當季鮮果</button>
+              <button type="button" class="filter-pill" data-category="經典日常" aria-pressed="false">經典日常</button>
+              <button type="button" class="filter-pill" data-category="精品禮盒" aria-pressed="false">精品禮盒</button>
+              <button type="button" class="filter-pill" data-category="進口精選" aria-pressed="false">進口精選</button>
+            </div>
+            <button type="button" id="js-reset-filters" class="btn btn-sm btn-ghost">重設篩選與排序</button>
+          </div>
+
+          <div class="filter-toolbar__controls">
+            <div class="form-field search-box">
+              <label for="js-search-input" class="form-label">搜尋水果名稱或產地</label>
+              <input
+                type="search"
+                id="js-search-input"
+                class="form-control"
+                placeholder="例如：芒果、梨山、草莓、禮盒..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-field sort-box">
+              <label for="js-sort-select" class="form-label">排列方式（滑動換位）</label>
+              <select id="js-sort-select" class="form-control">
+                <option value="default">預設推薦順序</option>
+                <option value="price-asc">價格：由低到高</option>
+                <option value="price-desc">價格：由高到低</option>
+                <option value="sweet-desc">甜度：由高到低（Brix）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 結果筆數與無障礙狀態提示 -->
+        <div class="results-bar">
+          <p id="js-results-status" aria-live="polite" style="margin: 0;">目前顯示 15 項商品</p>
+          <span>點擊圖片或果名可進入「單品詳情頁」挑選規格</span>
+        </div>
+
+        <!-- 商品卡片網格 -->
+        <div id="js-products-grid" class="grid-cards grid-cards--3"></div>
+
+        <!-- 無符合結果提示 -->
+        <div id="js-empty-state" class="empty-state" hidden>
+          <h3>找不到符合條件的鮮果</h3>
+          <p>請嘗試更換關鍵字，或點選下方按鈕恢復顯示全部 15 款水果。</p>
+          <button type="button" id="js-empty-reset" class="btn btn-primary">顯示全部鮮果</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-cta js-footer-cta" aria-labelledby="products-cta-heading">
+      <div class="container">
+        <div class="footer-cta__inner">
+          <div>
+            <h2 id="products-cta-heading" class="footer-cta__title">想送禮卻不知怎麼搭配最體面？</h2>
+            <p class="footer-cta__desc">試試宏錦「客製禮盒」自由組裝，或使用「預算配對」一鍵算出最適合的鮮果組合！</p>
+          </div>
+          <div class="hero__actions" style="margin-bottom: 0;">
+            <a href="gift-box.html" class="btn btn-ghost">前往客製禮盒</a>
+            <a href="budget-match.html" class="btn btn-primary">前往預算配對</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

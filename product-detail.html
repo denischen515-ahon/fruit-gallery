@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單品詳情｜宏錦水果行</title>
+  <meta name="description" content="查看宏錦水果行單品水果產地履歷、甜度實測、多種重量規格與低溫保鮮保存方式，支援即時規格切換與數量驗證。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/detail.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-label="單品位置導覽">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <a href="products.html">鮮果選購</a>
+          <span aria-hidden="true">/</span>
+          <span id="js-breadcrumb-name" aria-current="page">高山蜜蘋果</span>
+        </nav>
+        <h1 id="js-banner-title" class="page-banner__title">嚴選單品詳情</h1>
+        <p id="js-banner-notice" class="page-banner__desc">可於下方快速切換 15 種水果，或依家庭人數與送禮需求挑選合適規格。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="水果詳情與購買設定">
+      <div class="container">
+        <!-- 15 種水果快速切換列 -->
+        <div id="js-quick-fruit-nav" class="fruit-quick-nav" role="navigation" aria-label="快速切換其他水果"></div>
+
+        <!-- 主詳情容器（切換時執行動畫轉場） -->
+        <div id="js-detail-stage" class="detail-layout">
+          <div class="detail-gallery">
+            <span id="js-detail-badge" class="badge badge--accent product-card__badge">秋季人氣</span>
+            <div class="detail-gallery__stage">
+              <img id="js-detail-img" src="image/01%EF%BC%8D%E8%98%8B%E6%9E%9C.png" alt="高山蜜蘋果商品照" />
+            </div>
+            <div class="detail-gallery__facts">
+              <div class="detail-fact-item">
+                <strong id="js-fact-origin">台中梨山</strong>
+                <span>產地來源</span>
+              </div>
+              <div class="detail-fact-item">
+                <strong id="js-fact-brix">14.5° Brix</strong>
+                <span>實測甜度</span>
+              </div>
+              <div class="detail-fact-item">
+                <strong id="js-fact-stock">42 份</strong>
+                <span>今日可出庫存</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-info">
+            <div>
+              <span id="js-detail-sku" class="badge">貨號：HJ-001</span>
+              <h2 id="js-detail-name" class="detail-title" style="margin-top: 0.5rem;">高山蜜蘋果</h2>
+              <p id="js-detail-subtitle" class="section-subtitle">梨山高海拔日夜溫差孕育，果心結蜜脆甜多汁</p>
+            </div>
+
+            <!-- 甜度視覺量表 -->
+            <div class="brix-meter">
+              <div class="product-card__meta">
+                <span>甜度評等：<strong id="js-detail-stars">★★★★★</strong></span>
+                <span id="js-brix-label">14.5° Brix（滿分 20°）</span>
+              </div>
+              <div class="brix-meter__track" aria-hidden="true">
+                <div id="js-brix-fill" class="brix-meter__fill" style="width: 72%;"></div>
+              </div>
+            </div>
+
+            <!-- 動態價格與小計 -->
+            <div class="detail-price-row">
+              <span id="js-detail-price" class="detail-price-row__value">NT$380</span>
+              <span id="js-detail-spec-summary" class="price-unit">4入輕享盒（1.1kg）</span>
+            </div>
+
+            <!-- 規格選項 -->
+            <div>
+              <span class="form-label" style="display: block; margin-bottom: 0.5rem;">選擇包裝規格</span>
+              <div id="js-spec-list" class="spec-list" role="group" aria-label="包裝規格選項"></div>
+            </div>
+
+            <!-- 數量輸入與防呆驗證 -->
+            <div class="form-field">
+              <label for="js-qty-input" class="form-label">購買數量（可選 1 至 <span id="js-max-stock">42</span> 份）</label>
+              <div class="qty-row">
+                <div class="qty-stepper">
+                  <button type="button" id="js-qty-minus" aria-label="減少購買數量">−</button>
+                  <input
+                    type="number"
+                    id="js-qty-input"
+                    value="1"
+                    min="1"
+                    max="42"
+                    inputmode="numeric"
+                    aria-describedby="js-qty-feedback"
+                  />
+                  <button type="button" id="js-qty-plus" aria-label="增加購買數量">+</button>
+                </div>
+                <span id="js-line-subtotal" class="price-unit">小計：<strong>NT$380</strong></span>
+              </div>
+              <div id="js-qty-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- 購買按鈕群組 -->
+            <div class="hero__actions" style="margin-bottom: 0;">
+              <button type="button" id="js-add-to-cart" class="btn btn-primary">🛒 加入購物車</button>
+              <button type="button" id="js-buy-now" class="btn btn-secondary">立即購買結帳</button>
+              <button type="button" id="js-detail-fav" class="btn btn-ghost" aria-pressed="false">♡ 加入收藏</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 詳情頁籤（特色、保存、產季） -->
+        <div class="detail-tabs">
+          <div class="tab-buttons" role="tablist" aria-label="水果詳細資訊分類">
+            <button type="button" class="tab-btn" role="tab" id="tab-desc" aria-selected="true" aria-controls="panel-desc">商品特色與產地</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-storage" aria-selected="false" aria-controls="panel-storage">保存與食用建議</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-season" aria-selected="false" aria-controls="panel-season">12 個月盛產時期</button>
+          </div>
+
+          <div id="panel-desc" role="tabpanel" aria-labelledby="tab-desc">
+            <p id="js-tab-desc-text" style="margin-bottom: 0;"></p>
+          </div>
+          <div id="panel-storage" role="tabpanel" aria-labelledby="tab-storage" hidden>
+            <p id="js-tab-storage-text" style="margin-bottom: 0;"></p>
+          </div>
+          <div id="panel-season" role="tabpanel" aria-labelledby="tab-season" hidden>
+            <p style="margin-bottom: 0.75rem;">深綠色標記代表該月份為最佳盛產期：</p>
+            <div id="js-season-badges" class="season-badges"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 相關鮮果推薦 -->
+    <section class="section section-soft" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-eyebrow">🍇 YOU MAY ALSO LIKE</span>
+            <h2 id="related-heading" class="section-title">搭配選購推薦</h2>
+            <p class="section-subtitle">再挑選 1–2 款鮮果湊滿 NT$1,200，立即享全館低溫免運優惠。</p>
+          </div>
+          <a href="products.html" class="btn btn-outline">回全部鮮果清單</a>
+        </div>
+        <div id="js-related-grid" class="grid-cards grid-cards--3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

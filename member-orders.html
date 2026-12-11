@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>會員專區與訂單查詢｜宏錦水果行</title>
+  <meta name="description" content="管理宏錦水果行會員資料、即時查詢歷史訂單與低溫配送進度、管理我的收藏鮮果清單。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/member.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">會員訂單</span>
+        </nav>
+        <h1 id="page-title" class="page-banner__title">會員專區與訂單物流追蹤</h1>
+        <p class="page-banner__desc">
+          查看您於購物車建立的新訂單與示範歷史訂單、追蹤低溫冷鏈物流狀態，並可一鍵再次購買或管理收藏鮮果。
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="會員資料與訂單列表">
+      <div class="container">
+        <div class="member-grid">
+          <!-- 左側：會員資料編輯 -->
+          <aside class="cart-summary-card" aria-label="會員基本資料">
+            <div>
+              <span class="badge badge--gold" id="js-member-level">金果 VIP 會員</span>
+              <h2 style="margin: 0.5rem 0 0; color: var(--color-primary);">個人收件資料設定</h2>
+            </div>
+
+            <form id="js-member-form" novalidate style="display: flex; flex-direction: column; gap: 0.85rem;">
+              <div class="form-field">
+                <label for="js-mb-name" class="form-label">會員姓名</label>
+                <input type="text" id="js-mb-name" class="form-control" required />
+              </div>
+              <div class="form-field">
+                <label for="js-mb-phone" class="form-label">聯絡電話</label>
+                <input type="tel" id="js-mb-phone" class="form-control" required />
+              </div>
+              <div class="form-field">
+                <label for="js-mb-email" class="form-label">電子信箱</label>
+                <input type="email" id="js-mb-email" class="form-control" required />
+              </div>
+              <div class="form-field">
+                <label for="js-mb-addr" class="form-label">常用宅配地址</label>
+                <input type="text" id="js-mb-addr" class="form-control" required />
+              </div>
+              <div id="js-mb-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary">儲存會員資料</button>
+            </form>
+          </aside>
+
+          <!-- 右側：訂單查詢與進度追蹤 -->
+          <div>
+            <div class="filter-toolbar" style="margin-bottom: 1.25rem;">
+              <div class="form-field">
+                <label for="js-order-search" class="form-label">依訂單編號或收件人搜尋訂單</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <input type="search" id="js-order-search" class="form-control" placeholder="例如：HJ2026..." />
+                  <button type="button" id="js-order-search-reset" class="btn btn-sm btn-ghost" style="white-space: nowrap;">顯示全部</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="js-orders-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 我的收藏鮮果 -->
+    <section class="section section-soft" aria-labelledby="favorites-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-eyebrow">♥ MY WISHLIST</span>
+            <h2 id="favorites-heading" class="section-title">我的收藏鮮果清單</h2>
+            <p class="section-subtitle">全站點擊「♡ 收藏」的水果都會集中於此，方便隨時回購。</p>
+          </div>
+          <a href="products.html" class="btn btn-outline">探索更多鮮果</a>
+        </div>
+        <div id="js-favorites-grid" class="grid-cards grid-cards--3"></div>
+        <div id="js-favorites-empty" class="empty-state" hidden>
+          <h3>目前尚未收藏任何鮮果</h3>
+          <p>在首頁或鮮果選購頁點擊水果卡片右上角的「♡」即可加入收藏。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

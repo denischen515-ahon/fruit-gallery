@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>關於宏錦與購物須知｜宏錦水果行</title>
+  <meta name="description" content="了解宏錦水果行品牌故事與沿革時間軸、低溫宅配與退換貨常見問題 FAQ、台中實體門市資訊與線上客服留言。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/about.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">關於與須知</span>
+        </nav>
+        <h1 id="page-title" class="page-banner__title">關於宏錦水果行與購物須知</h1>
+        <p class="page-banner__desc">
+          從台中老字號果菜批發到全台低溫宅配電商，堅持「先測甜度、再裝箱」的職人精神，並解答您所有訂購與配送疑問。
+        </p>
+      </div>
+    </section>
+
+    <!-- 品牌沿革時間軸 -->
+    <section class="section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">🌿 OUR JOURNEY</span>
+          <h2 id="timeline-heading" class="section-title">宏錦水果行・品牌沿革時間軸</h2>
+        </div>
+
+        <div class="timeline-list" id="js-timeline-list">
+          <article class="timeline-item js-stagger-card">
+            <span class="badge">2012 年</span>
+            <h3 style="margin: 0.45rem 0 0.25rem; color: var(--color-primary);">台中第一家實體鮮果行成立</h3>
+            <p style="margin-bottom: 0;">創辦人走訪中台灣各鄉鎮產地，堅持每日清晨親赴果園挑果，憑藉老實標價與甜度口碑深獲鄰里信賴。</p>
+          </article>
+          <article class="timeline-item js-stagger-card">
+            <span class="badge">2018 年</span>
+            <h3 style="margin: 0.45rem 0 0.25rem; color: var(--color-primary);">建立 4°C 冷鏈預冷集貨與企業禮盒服務</h3>
+            <p style="margin-bottom: 0;">導入非破壞性甜度篩選與專屬防撞氣墊箱，開始為科技與金融企業客製三節鮮果禮盒。</p>
+          </article>
+          <article class="timeline-item js-stagger-card">
+            <span class="badge badge--accent">2026 年</span>
+            <h3 style="margin: 0.45rem 0 0.25rem; color: var(--color-primary);">10 頁全功能數位直採電商平台全新上線</h3>
+            <p style="margin-bottom: 0;">推出線上客製禮盒組裝台、智能預算配對器與産季日曆，讓全台消費者都能透明溯源、安心選購。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常見問題 FAQ 手風琴 -->
+    <section class="section section-soft" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">❓ FAQ</span>
+          <h2 id="faq-heading" class="section-title">購物與低溫宅配常見問題</h2>
+          <p class="section-subtitle">點擊任一問題即可展開或收合完整說明。</p>
+        </div>
+        <div id="js-faq-list" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 門市資訊與客服留言表單 -->
+    <section class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="gift-workspace">
+          <div class="detail-info">
+            <span class="section-eyebrow">📍 STORE & SUPPORT</span>
+            <h2 id="contact-heading" class="section-title" style="font-size: 1.6rem;">實體門市與聯繫資訊</h2>
+            <p style="margin-bottom: 0.25rem;">歡迎親臨台中旗艦門市挑選鮮果，或線上預約大宗企業禮盒試吃。</p>
+            <ul style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.95rem;">
+              <li><strong>門市地址：</strong>台中市x區xx路一段xxx號</li>
+              <li><strong>客服專線：</strong>(04) ****-****</li>
+              <li><strong>營業時間：</strong>週一至週日 08:30 - 21:00</li>
+              <li><strong>退換保證：</strong>收貨 48 小時內拍照回報，壞果依比例退款或免運補寄</li>
+            </ul>
+          </div>
+
+          <form id="js-contact-form" class="detail-info" novalidate>
+            <h2 style="margin: 0; font-size: 1.4rem; color: var(--color-primary);">線上客服與企業採購留言</h2>
+
+            <div class="form-field">
+              <label for="js-ct-name" class="form-label">您的稱呼</label>
+              <input type="text" id="js-ct-name" class="form-control" required placeholder="例如：陳小姐" />
+            </div>
+
+            <div class="form-field">
+              <label for="js-ct-email" class="form-label">回覆用電子信箱</label>
+              <input type="email" id="js-ct-email" class="form-control" required placeholder="name@example.com" />
+            </div>
+
+            <div class="form-field">
+              <label for="js-ct-topic" class="form-label">詢問類型</label>
+              <select id="js-ct-topic" class="form-control">
+                <option value="訂單配送與售後">訂單配送與 48 小時售後</option>
+                <option value="企業團體禮盒採購">企業團體禮盒採購（20 盒以上）</option>
+                <option value="當季果品推薦諮詢">當季果品推薦諮詢</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="js-ct-msg" class="form-label">留言內容（至少 10 個字）</label>
+              <textarea id="js-ct-msg" class="form-control" rows="4" required placeholder="請填寫您的問題、訂單編號或禮盒採購需求..."></textarea>
+            </div>
+
+            <div id="js-ct-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="btn btn-primary">送出留言給客服</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

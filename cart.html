@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>購物車與模擬結帳｜宏錦水果行</title>
+  <meta name="description" content="檢視宏錦水果行購物車明細，支援復原（Undo）與重做（Redo）操作、優惠碼折抵與低溫宅配模擬結帳。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">購物車</span>
+        </nav>
+        <h1 id="page-title" class="page-banner__title">購物車與模擬結帳</h1>
+        <p class="page-banner__desc">
+          不小心刪錯水果或改錯數量嗎？上方工具列支援「復原（Undo）」與「重做（Redo）」歷史紀錄，隨時安心還原！
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="購物車內容與結帳區">
+      <div class="container">
+        <!-- D 類：購物車復原與重做工具列 -->
+        <div class="cart-toolbar">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+            <button type="button" id="js-cart-undo" class="btn btn-sm btn-outline" disabled>↩ 復原上一步</button>
+            <button type="button" id="js-cart-redo" class="btn btn-sm btn-outline" disabled>↪ 重做下一步</button>
+            <button type="button" id="js-cart-clear" class="btn btn-sm btn-ghost">清空購物車</button>
+          </div>
+          <span id="js-cart-history-status" aria-live="polite" style="font-size: 0.85rem; color: var(--color-text-muted);">
+            提示：支援歷史步驟復原與重做
+          </span>
+        </div>
+
+        <!-- 訂單成立成功卡片（結帳後顯示） -->
+        <div id="js-order-success-box" class="empty-state" style="border-style: solid; border-color: var(--color-success); margin-bottom: 2rem;" hidden>
+          <span class="badge">✓ 模擬結帳成功</span>
+          <h2 style="color: var(--color-primary); margin-top: 0.6rem;">感謝您的訂購！訂單已建立</h2>
+          <p id="js-new-order-summary"></p>
+          <div class="hero__actions" style="justify-content: center; margin-bottom: 0;">
+            <a href="member-orders.html" class="btn btn-primary">前往會員專區查看訂單進度</a>
+            <a href="products.html" class="btn btn-outline">繼續選購鮮果</a>
+          </div>
+        </div>
+
+        <div class="cart-layout">
+          <!-- 左側：商品列表 -->
+          <div>
+            <div id="js-cart-items-list"></div>
+
+            <div id="js-cart-empty" class="empty-state" hidden>
+              <h3>目前購物車是空的</h3>
+              <p>如果您剛才誤按刪除或清空，可點擊上方「↩ 復原上一步」立即救回商品！</p>
+              <div class="hero__actions" style="justify-content: center; margin-bottom: 0;">
+                <a href="products.html" class="btn btn-primary">前往選購鮮果</a>
+                <a href="budget-match.html" class="btn btn-outline">試試預算配對</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：金額計算、優惠碼與收件表單 -->
+          <aside class="cart-summary-card" aria-label="結帳摘要與收件資訊">
+            <h2 style="margin: 0; font-size: 1.3rem; color: var(--color-primary);">訂單金額摘要</h2>
+
+            <!-- 滿額免運進度條 -->
+            <div>
+              <p id="js-shipping-hint" style="font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--color-primary); font-weight: 700;"></p>
+              <div class="brix-meter__track" aria-hidden="true">
+                <div id="js-shipping-bar" class="brix-meter__fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- 優惠碼 -->
+            <div class="form-field">
+              <label for="js-coupon-input" class="form-label">優惠碼（測試碼：<code>HONGJIN100</code>、<code>FRUIT88</code>）</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="js-coupon-input" class="form-control" placeholder="請輸入優惠碼" />
+                <button type="button" id="js-apply-coupon" class="btn btn-sm btn-secondary" style="white-space: nowrap;">套用</button>
+              </div>
+              <div id="js-coupon-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <div class="summary-line">
+                <span>商品小計</span>
+                <strong id="js-sum-subtotal">NT$0</strong>
+              </div>
+              <div class="summary-line">
+                <span>低溫宅配運費</span>
+                <strong id="js-sum-shipping">NT$0</strong>
+              </div>
+              <div class="summary-line">
+                <span>優惠碼折抵</span>
+                <strong id="js-sum-discount" style="color: var(--color-success);">-NT$0</strong>
+              </div>
+              <div class="summary-line summary-line--total">
+                <span>應付總計</span>
+                <span id="js-sum-total" style="color: var(--color-accent);">NT$0</span>
+              </div>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid var(--color-border); width: 100%; margin: 0;" />
+
+            <!-- 模擬結帳收件表單 -->
+            <form id="js-checkout-form" novalidate style="display: flex; flex-direction: column; gap: 0.85rem;">
+              <h3 style="margin: 0; font-size: 1.05rem; color: var(--color-primary);">低溫宅配收件資料</h3>
+
+              <div class="form-field">
+                <label for="js-ck-name" class="form-label">收件人姓名</label>
+                <input type="text" id="js-ck-name" class="form-control" required placeholder="請輸入真實姓名" />
+              </div>
+
+              <div class="form-field">
+                <label for="js-ck-phone" class="form-label">聯絡手機（09 開頭 10 碼）</label>
+                <input type="tel" id="js-ck-phone" class="form-control" required placeholder="0912345678" />
+              </div>
+
+              <div class="form-field">
+                <label for="js-ck-address" class="form-label">宅配地址</label>
+                <input type="text" id="js-ck-address" class="form-control" required placeholder="請輸入完整縣市與街道門牌" />
+              </div>
+
+              <div class="form-field">
+                <label for="js-ck-slot" class="form-label">希望送達時段</label>
+                <select id="js-ck-slot" class="form-control">
+                  <option value="13:00前（上午冷鏈）">13:00 前（上午低溫配送）</option>
+                  <option value="14:00-18:00（下午冷鏈）">14:00 - 18:00（下午低溫配送）</option>
+                  <option value="不指定時段（最快送達）">不指定時段（最快隔日送達）</option>
+                </select>
+              </div>
+
+              <div id="js-ck-feedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+              <button type="submit" id="js-submit-order" class="btn btn-primary" style="width: 100%;">
+                ✓ 送出模擬訂單
+              </button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

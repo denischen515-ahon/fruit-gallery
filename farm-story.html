@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>產地溯源與果農故事｜宏錦水果行</title>
+  <meta name="description" content="認識宏錦水果行合作的梨山、大湖、關廟與枋山產地果農，透過互動路線圖與產銷數據了解每顆水果背後的用心。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/farm-story.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <!-- B 類：頂部閱讀進度條 -->
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="js-reading-progress" class="reading-progress-bar"></div>
+  </div>
+
+  <div id="site-topbar"></div>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="目前位置">
+          <a href="index.html">首頁</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">產地溯源</span>
+        </nav>
+        <h1 id="page-title" class="page-banner__title">果農故事與產地冷鏈溯源</h1>
+        <p class="page-banner__desc">
+          向下捲動可觀看頂部閱讀進度條、章節自動高亮、合作果園數字計數，以及台灣產地直送路線 SVG 描線動畫。
+        </p>
+      </div>
+    </section>
+
+    <!-- B 類：數字計數統計區 -->
+    <section class="section" aria-labelledby="stats-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">📊 TRANSPARENCY METRICS</span>
+          <h2 id="stats-heading" class="section-title">宏錦產地直採年度實績</h2>
+        </div>
+
+        <div id="js-counter-section" class="counter-grid">
+          <div class="counter-card">
+            <span class="counter-card__num js-counter" data-target="28" data-decimals="0" data-suffix=" 家">0</span>
+            <span>契作認證果園</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-card__num js-counter" data-target="14500" data-decimals="0" data-suffix=" 箱">0</span>
+            <span>年度冷鏈鮮送</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-card__num js-counter" data-target="99.4" data-decimals="1" data-suffix="%">0</span>
+            <span>甜度檢驗合格率</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-card__num js-counter" data-target="18" data-decimals="0" data-suffix=" 小時">0</span>
+            <span>平均採收至宅配時效</span>
+          </div>
+        </div>
+
+        <!-- A 類：真實台灣地形圖與產地路線 SVG 描線 -->
+        <div class="svg-map-card" id="js-svg-map-section">
+          <div class="svg-map-box">
+            <svg viewBox="0 0 896 1200" width="100%" aria-labelledby="svg-map-title" role="img">
+              <title id="svg-map-title">台灣真實地形與四大產地低溫直送台中宏錦路線圖</title>
+
+              <!-- 真實台灣立體地形底圖 -->
+              <image href="image/taiwan-topo-map.jpg" x="0" y="0" width="896" height="1200" preserveAspectRatio="xMidYMid slice" />
+
+              <!-- 指北針裝飾 -->
+              <g transform="translate(76, 86)" aria-hidden="true">
+                <circle cx="0" cy="0" r="30" fill="rgba(255,255,255,0.88)" stroke="#1f4e3d" stroke-width="2" />
+                <polygon points="0,-20 7,6 0,0 -7,6" fill="#e66b28" />
+                <polygon points="0,20 7,6 0,0 -7,6" fill="#1f4e3d" opacity="0.45" />
+                <text x="0" y="-23" text-anchor="middle" font-size="14" font-weight="800" fill="#1f4e3d">N</text>
+              </g>
+
+              <!-- 路線白底描邊（提升在深綠/褐色山脈上的清晰度） -->
+              <path class="svg-route-halo" d="M562,392 Q475,388 378,435" />
+              <path class="svg-route-halo" d="M448,338 Q402,378 378,435" />
+              <path class="svg-route-halo" d="M316,772 Q280,600 378,435" />
+              <path class="svg-route-halo" d="M408,1005 Q360,730 378,435" />
+
+              <!-- 產地連線路徑（SVG 描線動畫目標） -->
+              <path class="svg-route-path js-svg-route" d="M562,392 Q475,388 378,435" />
+              <path class="svg-route-path js-svg-route" d="M448,338 Q402,378 378,435" />
+              <path class="svg-route-path js-svg-route" d="M316,772 Q280,600 378,435" />
+              <path class="svg-route-path js-svg-route" d="M408,1005 Q360,730 378,435" />
+
+              <!-- 台中宏錦集貨中心樞紐 -->
+              <g aria-label="台中宏錦集貨中心">
+                <line x1="378" y1="435" x2="352" y2="435" stroke="#1f4e3d" stroke-width="2.5" />
+                <circle cx="378" cy="435" r="18" fill="#1f4e3d" stroke="#ffffff" stroke-width="4" />
+                <text x="378" y="441" text-anchor="middle" font-size="16" font-weight="800" fill="#e8a825">★</text>
+                <rect x="202" y="415" width="150" height="40" rx="12" fill="#1f4e3d" stroke="#ffffff" stroke-width="2.5" />
+                <text x="277" y="441" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">台中宏錦</text>
+              </g>
+
+              <!-- 互動產區節點 1：台中梨山 -->
+              <g class="map-node-btn js-map-node is-active" data-farm-id="farm-lishan" tabindex="0" role="button" aria-label="檢視台中梨山果園">
+                <line x1="562" y1="392" x2="594" y2="392" stroke="#1f4e3d" stroke-width="2" />
+                <circle class="map-node-ring" cx="562" cy="392" r="24" fill="rgba(230, 107, 40, 0.25)" stroke="#e66b28" stroke-width="3" />
+                <circle cx="562" cy="392" r="14" fill="#e66b28" stroke="#ffffff" stroke-width="3.5" />
+                <rect x="594" y="372" width="128" height="38" rx="10" fill="rgba(255,255,255,0.95)" stroke="#e66b28" stroke-width="2.5" />
+                <text x="658" y="398" text-anchor="middle" font-size="20" font-weight="800" fill="#1f4e3d">台中梨山</text>
+              </g>
+
+              <!-- 互動產區節點 2：苗栗大湖 -->
+              <g class="map-node-btn js-map-node" data-farm-id="farm-dahu" tabindex="0" role="button" aria-label="檢視苗栗大湖果園">
+                <line x1="448" y1="338" x2="416" y2="314" stroke="#1f4e3d" stroke-width="2" />
+                <circle class="map-node-ring" cx="448" cy="338" r="24" fill="rgba(230, 107, 40, 0.25)" stroke="#e66b28" stroke-width="3" />
+                <circle cx="448" cy="338" r="14" fill="#e66b28" stroke="#ffffff" stroke-width="3.5" />
+                <rect x="288" y="294" width="128" height="38" rx="10" fill="rgba(255,255,255,0.95)" stroke="#e66b28" stroke-width="2.5" />
+                <text x="352" y="320" text-anchor="middle" font-size="20" font-weight="800" fill="#1f4e3d">苗栗大湖</text>
+              </g>
+
+              <!-- 互動產區節點 3：台南關廟 -->
+              <g class="map-node-btn js-map-node" data-farm-id="farm-guanmiao" tabindex="0" role="button" aria-label="檢視台南關廟果園">
+                <line x1="316" y1="772" x2="284" y2="772" stroke="#1f4e3d" stroke-width="2" />
+                <circle class="map-node-ring" cx="316" cy="772" r="24" fill="rgba(230, 107, 40, 0.25)" stroke="#e66b28" stroke-width="3" />
+                <circle cx="316" cy="772" r="14" fill="#e66b28" stroke="#ffffff" stroke-width="3.5" />
+                <rect x="156" y="752" width="128" height="38" rx="10" fill="rgba(255,255,255,0.95)" stroke="#e66b28" stroke-width="2.5" />
+                <text x="220" y="778" text-anchor="middle" font-size="20" font-weight="800" fill="#1f4e3d">台南關廟</text>
+              </g>
+
+              <!-- 互動產區節點 4：屏東枋山 -->
+              <g class="map-node-btn js-map-node" data-farm-id="farm-fangshan" tabindex="0" role="button" aria-label="檢視屏東枋山果園">
+                <line x1="408" y1="1005" x2="462" y2="1005" stroke="#1f4e3d" stroke-width="2" />
+                <circle class="map-node-ring" cx="408" cy="1005" r="24" fill="rgba(230, 107, 40, 0.25)" stroke="#e66b28" stroke-width="3" />
+                <circle cx="408" cy="1005" r="14" fill="#e66b28" stroke="#ffffff" stroke-width="3.5" />
+                <rect x="462" y="986" width="128" height="38" rx="10" fill="rgba(255,255,255,0.95)" stroke="#e66b28" stroke-width="2.5" />
+                <text x="526" y="1012" text-anchor="middle" font-size="20" font-weight="800" fill="#1f4e3d">屏東枋山</text>
+              </g>
+
+              <!-- 圖例說明卡 -->
+              <g transform="translate(32, 1055)" aria-hidden="true">
+                <rect x="0" y="0" width="236" height="112" rx="14" fill="rgba(255,255,255,0.92)" stroke="#1f4e3d" stroke-width="2" />
+                <circle cx="28" cy="30" r="9" fill="#1f4e3d" />
+                <text x="48" y="36" font-size="17" font-weight="700" fill="#232b24">台中宏錦冷鏈中心</text>
+                <circle cx="28" cy="60" r="9" fill="#e66b28" />
+                <text x="48" y="66" font-size="17" font-weight="700" fill="#232b24">契作產地果園（可點擊）</text>
+                <line x1="16" y1="88" x2="40" y2="88" stroke="#e66b28" stroke-width="4.5" stroke-linecap="round" />
+                <text x="48" y="94" font-size="17" font-weight="700" fill="#232b24">4°C 低溫直送路線</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <span class="badge badge--accent">產地路線互動圖</span>
+            <h3 id="js-map-farm-title" style="margin: 0.6rem 0 0.35rem; color: var(--color-primary); font-size: 1.4rem;">
+              台中梨山｜林伯伯果園（海拔 1,900m）
+            </h3>
+            <p id="js-map-farm-meta" style="font-size: 0.9rem; color: var(--color-accent); font-weight: 700;">
+              代表果品：高山蜜蘋果・合作資歷 32 年
+            </p>
+            <p id="js-map-farm-story" style="color: var(--color-text-muted);">
+              堅持草生栽培與減藥管理，讓瓢蟲與蜜蜂回到果園，只為保留蘋果最純粹的蜜香與脆度。
+            </p>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+              💡 點擊左側台灣地形圖上的「苗栗大湖、台中梨山、台南關廟、屏東枋山」橘色地標，即可切換該產地故事。
+            </p>
+            <div class="hero__actions" style="margin-bottom: 0;">
+              <button type="button" id="js-replay-svg" class="btn btn-sm btn-outline">↻ 重播產地路線</button>
+              <a href="products.html" class="btn btn-sm btn-primary">選購產地直送鮮果</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B 類：章節導覽高亮與果農故事 -->
+    <section class="section section-soft" aria-labelledby="chapters-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">📖 FARMER CHAPTERS</span>
+          <h2 id="chapters-heading" class="section-title">四大合作產區深入專訪</h2>
+        </div>
+
+        <div class="story-layout">
+          <nav class="chapter-nav" aria-label="果農故事章節導覽">
+            <a href="#chapter-lishan" class="chapter-link is-current" data-chapter="chapter-lishan">01. 台中梨山蜜蘋果</a>
+            <a href="#chapter-dahu" class="chapter-link" data-chapter="chapter-dahu">02. 苗栗大湖香水草莓</a>
+            <a href="#chapter-guanmiao" class="chapter-link" data-chapter="chapter-guanmiao">03. 台南關廟金鑽鳳梨</a>
+            <a href="#chapter-fangshan" class="chapter-link" data-chapter="chapter-fangshan">04. 屏東枋山愛文芒果</a>
+          </nav>
+
+          <div>
+            <article id="chapter-lishan" class="story-chapter">
+              <span class="badge">章節 01・海拔 1,900 公尺</span>
+              <h3 style="margin-top: 0.5rem; color: var(--color-primary);">雲霧之上的甜蜜結晶：梨山林伯伯果園</h3>
+              <p>每年十月東北季風拂過中央山脈，梨山的日夜溫差擴大至攝氏 15 度以上。林伯伯堅持不提早搶收，讓蘋果在樹上經歷初霜考驗，將澱粉完整轉化為天然果糖與透亮蜜腺。</p>
+              <p style="margin-bottom: 0;">採收後立即送入 2°C 預冷室去除田間熱，再由宏錦冷鏈專車運往台中分裝，確保您咬下的每一口都是高山清晨的清脆。</p>
+            </article>
+
+            <article id="chapter-dahu" class="story-chapter">
+              <span class="badge">章節 02・清晨五點手採</span>
+              <h3 style="margin-top: 0.5rem; color: var(--color-primary);">不落地的高架培育：大湖陳家草莓園</h3>
+              <p>草莓最怕雨季泥濘與悶熱傷果。陳家第二代返鄉導入離地高架與生物防治技術，天未亮便頭戴探照燈逐顆挑選八分紅熟果，輕放於雙層氣墊盒內。</p>
+              <p style="margin-bottom: 0;">每一批草莓出貨前均抽測糖度與農藥快篩，讓小朋友也能安心直接大口品嚐。</p>
+            </article>
+
+            <article id="chapter-guanmiao" class="story-chapter">
+              <span class="badge">章節 03・紅砂坡地陽光</span>
+              <h3 style="margin-top: 0.5rem; color: var(--color-primary);">戴草帽的黃金果實：關廟許氏鳳梨班</h3>
+              <p>關廟特有的紅砂土排水性極佳，使鳳梨根系不會積水爛根，反而迫使果實濃縮出驚人的甘甜度。盛夏烈日前，農友為每顆鳳梨繫上透氣防曬紙帽，避免果皮曬傷。</p>
+              <p style="margin-bottom: 0;">宏錦挑選每顆重達 1.3 公斤以上的鼓聲果，肉質細密香甜、連鳳梨芯都清脆爽口。</p>
+            </article>
+
+            <article id="chapter-fangshan" class="story-chapter">
+              <span class="badge">章節 04・海風與落山風</span>
+              <h3 style="margin-top: 0.5rem; color: var(--color-primary);">在叢紅完熟哲學：枋山海風向陽果園</h3>
+              <p>枋山山坡面向台灣海峽，強勁海風雖讓產量減少，卻賦予愛文芒果獨一無二的濃郁香氣與飽滿橙紅色澤。堅持不使用電石催熟，等果實自然轉紅才剪枝下樹。</p>
+              <p style="margin-bottom: 0;">搭配禮盒出貨前逐顆擦拭清潔與糖度分級，是夏季送禮最令人難忘的南國風味。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-cta js-footer-cta" aria-labelledby="story-cta-heading">
+      <div class="container">
+        <div class="footer-cta__inner">
+          <div>
+            <h2 id="story-cta-heading" class="footer-cta__title">想把這些來自台灣產地的美味帶回家嗎？</h2>
+            <p class="footer-cta__desc">立即前往鮮果選購頁挑選，或使用客製禮盒親自搭配心意。</p>
+          </div>
+          <div class="hero__actions" style="margin-bottom: 0;">
+            <a href="products.html" class="btn btn-ghost">逛逛全部鮮果</a>
+            <a href="gift-box.html" class="btn btn-primary">組裝客製禮盒</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

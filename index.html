@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宏錦水果行｜台灣在地鮮果產地直送與精品禮盒</title>
+  <meta name="description" content="宏錦水果行嚴選台灣在地果農當季鮮果與進口精選果品，每日鮮採低溫宅配直送，提供客製水果禮盒與智能預算配對服務。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <!-- 頂部公告與環境音開關（由 js/app.js 注入） -->
+  <div id="site-topbar"></div>
+
+  <!-- 主導覽列（由 js/app.js 注入） -->
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- 1. 首頁主視覺＋分層視差舞台 -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <span class="badge badge--accent js-hero-anim">🌱 2026 當季產地直送・4°C 全程冷鏈</span>
+            <h1 id="hero-heading" class="hero__title js-hero-anim">
+              把果園最甜美的一刻，<br />新鮮送到您家餐桌
+            </h1>
+            <p class="hero__lead js-hero-anim">
+              宏錦水果行深入梨山、大湖、關廟與枋山產地，每日凌晨精選甜度達標的 15 款人氣鮮果。無論日常家庭採買、節慶客製禮盒或預算自動配對，都能一次搞定。
+            </p>
+            <div class="hero__actions js-hero-anim">
+              <a href="products.html" class="btn btn-primary">逛逛全部鮮果</a>
+              <a href="budget-match.html" class="btn btn-secondary">試算預算配對</a>
+              <button type="button" id="js-replay-hero" class="btn btn-ghost">↻ 重播開場動畫</button>
+            </div>
+            <div class="hero__stats js-hero-anim" aria-label="宏錦品質指標">
+              <div>
+                <span class="hero__stat-num">15 款</span>
+                <span class="hero__stat-label">嚴選人氣鮮果</span>
+              </div>
+              <div>
+                <span class="hero__stat-num">48 小時</span>
+                <span class="hero__stat-label">壞果保證賠付</span>
+              </div>
+              <div>
+                <span class="hero__stat-num">24H 內</span>
+                <span class="hero__stat-label">產地冷鏈急送</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 分層視差舞台（滑鼠移動互動＋鍵盤置中重設） -->
+          <div>
+            <div id="js-parallax-stage" class="hero-stage js-hero-anim" aria-label="當季精選水果視差展示區">
+              <div class="hero-stage__main parallax-layer" data-depth="0.18">
+                <img src="image/03%EF%BC%8D%E8%8A%92%E6%9E%9C.png" alt="枋山愛文芒果主視覺" />
+              </div>
+              <div class="hero-stage__float hero-stage__float--tl parallax-layer" data-depth="0.36">
+                <img src="image/07%EF%BC%8D%E8%8D%89%E8%8E%93.png" alt="大湖香水草莓" />
+              </div>
+              <div class="hero-stage__float hero-stage__float--tr parallax-layer" data-depth="0.28">
+                <img src="image/01%EF%BC%8D%E8%98%8B%E6%9E%9C.png" alt="高山蜜蘋果" />
+              </div>
+              <div class="hero-stage__float hero-stage__float--br parallax-layer" data-depth="0.42">
+                <img src="image/06%EF%BC%8D%E8%91%A1%E8%90%84.png" alt="溪湖巨峰紫葡萄" />
+              </div>
+              <div class="hero-stage__caption">
+                今日產地焦點：枋山愛文芒果・甜度 15.8°
+              </div>
+            </div>
+            <div class="hero-stage__controls">
+              <span>提示：移動滑鼠或輕微捲動，體驗多層果品景深視差</span>
+              <button type="button" id="js-reset-parallax" class="btn btn-sm btn-ghost">置中視角</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 本週主廚與店長熱銷 Top 4 -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-eyebrow">🔥 WEEKLY PICK</span>
+            <h2 id="featured-heading" class="section-title">本週人氣鮮果推薦</h2>
+            <p class="section-subtitle">甜度儀實測把關，一鍵加入購物車，滿 NT$1,200 即享免費低溫宅配。</p>
+          </div>
+          <a href="products.html" class="btn btn-outline">查看全部 15 款鮮果 →</a>
+        </div>
+        <div id="js-featured-grid" class="grid-cards grid-cards--4"></div>
+      </div>
+    </section>
+
+    <!-- 3. 全館 15 種水果一覽快選帶 -->
+    <section class="section section-soft" aria-labelledby="all-fruits-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-eyebrow">🧺 15 FRUITS CATALOG</span>
+            <h2 id="all-fruits-heading" class="section-title">宏錦全館 15 大精選果品一覽</h2>
+            <p class="section-subtitle">點擊任意水果，立即前往單品詳情頁查看產地履歷、甜度評級與多種重量規格。</p>
+          </div>
+          <a href="seasonal.html" class="btn btn-ghost">前往 12 個月產季日曆</a>
+        </div>
+        <div id="js-fruit-strip" class="fruit-strip"></div>
+      </div>
+    </section>
+
+    <!-- 4. 宏錦三大互動與服務亮點 -->
+    <section class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">✨ SMART SERVICES</span>
+          <h2 id="services-heading" class="section-title">不只是買水果，更為您量身規劃每一份鮮甜</h2>
+          <p class="section-subtitle">從自由搭配禮盒到預算試算，協助您輕鬆挑選出最適合的組合。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">🎁</div>
+            <h3>客製水果禮盒組裝</h3>
+            <p>挑選原木或燙金禮盒，自由拖曳或點選喜愛的水果入盒，即時計算重量、總價與專屬節慶賀卡。</p>
+            <a href="gift-box.html" class="btn btn-sm btn-outline">開始組裝禮盒</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">💡</div>
+            <h3>智能預算配對選果</h3>
+            <p>輸入您的採買預算與享用人數，自動為您算出經濟、均衡與豪華三套最划算水果組合。</p>
+            <a href="budget-match.html" class="btn btn-sm btn-outline">立即試算配對</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">🚜</div>
+            <h3>產地果農與履歷溯源</h3>
+            <p>認識梨山、大湖、關廟與枋山的合作小農，追蹤每一顆果實從樹上到餐桌的安心故事。</p>
+            <a href="farm-story.html" class="btn btn-sm btn-outline">探索產地地圖</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 捲動變色頁尾行動呼籲區（B 類捲動觸發） -->
+    <section class="footer-cta js-footer-cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="footer-cta__inner">
+          <div>
+            <h2 id="cta-heading" class="footer-cta__title">不知道該選哪幾種水果嗎？</h2>
+            <p class="footer-cta__desc">告訴我們您的預算（例如 NT$800 或 NT$1,500），立即幫您配對當季最甜、最超值的水果組合！</p>
+          </div>
+          <div class="hero__actions" style="margin-bottom: 0;">
+            <a href="budget-match.html" class="btn btn-ghost">前往預算配對</a>
+            <a href="cart.html" class="btn btn-primary">查看我的購物車</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全站共用頁尾（由 js/app.js 注入 10 頁導覽與門市資訊） -->
+  <footer id="site-footer"></footer>
+</body>
+</html>
